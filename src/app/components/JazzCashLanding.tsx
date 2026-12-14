@@ -1,25 +1,15 @@
-import { Bebas_Neue, Poppins } from "next/font/google";
 import Image from "next/image";
+import { bebasNeue } from "../fonts";
 
 const BRAND = {
   pink: "#C84C63",
   purple: "#6B2D85",
 };
 
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
-});
-
-const IconCycle = () => <Image src="/icon1.png" alt="" width={40} height={40} className="h-full w-full object-contain" />;
-const IconInsights = () => <Image src="/icon2.png" alt="" width={40} height={40} className="h-full w-full object-contain" />;
-const IconCommunity = () => <Image src="/icon3.png" alt="" width={40} height={40} className="h-full w-full object-contain" />;
-const IconSos = () => <Image src="/icon4.png" alt="" width={40} height={40} className="h-full w-full object-contain" />;
+const IconCycle = () => <Image src="/icon1.webp" alt="" width={40} height={40} className="h-full w-full object-contain" />;
+const IconInsights = () => <Image src="/icon2.webp" alt="" width={40} height={40} className="h-full w-full object-contain" />;
+const IconCommunity = () => <Image src="/icon3.webp" alt="" width={40} height={40} className="h-full w-full object-contain" />;
+const IconSos = () => <Image src="/icon4.webp" alt="" width={40} height={40} className="h-full w-full object-contain" />;
 
 const FEATURES = [
   { icon: IconCycle, label: "Cycle Tracking" },
@@ -95,7 +85,7 @@ const renderPhoneInput = (compact = false) => (
     <span className="h-7 w-px bg-[#e7e7e7]" />
     <span className="min-w-0 pl-4 text-[17px] font-light text-[#9a9aa0]">+92 XXXXXXXXX</span>
     <span className="flex items-center justify-end pl-3">
-      <Image src="/jazzcashlogo.png" alt="JazzCash" width={92} height={30} className="h-auto w-[88px]" />
+      <Image src="/jazzcashlogo.webp" alt="JazzCash" width={92} height={30} className="h-auto w-[88px]" />
     </span>
   </div>
 );
@@ -137,7 +127,7 @@ const renderSubscribeCard = (mobile = false) => (
 
 export default function JazzCashLanding() {
   return (
-    <div className={`${poppins.className} relative flex min-h-dvh w-full overflow-hidden bg-white`}>
+    <div className="relative flex min-h-dvh w-full overflow-hidden bg-white">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-y-0 right-0 z-0 w-[18%] [clip-path:polygon(40%_0%,100%_0%,100%_100%,180%_100%)] sm:w-[13%] lg:w-[9%] lg:[clip-path:polygon(30%_0%,100%_0%,100%_100%,70%_100%)]"

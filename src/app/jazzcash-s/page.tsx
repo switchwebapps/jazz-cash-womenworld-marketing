@@ -3,14 +3,8 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Script from "next/script";
-import { Poppins } from "next/font/google";
 import Image from "next/image";
 import JazzCashLanding from "../components/JazzCashLanding";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
-});
 
 const BRAND = {
   pink: "#C84C63",
@@ -69,12 +63,12 @@ gtag('event', 'subscribe', {
   };
 
   return (
-    <div className={`${poppins.className} min-h-screen w-full`}>
+    <div className="min-h-screen w-full">
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GTAG_ID}`}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
-      <Script id="google-ads-gtag" strategy="afterInteractive">
+      <Script id="google-ads-gtag" strategy="lazyOnload">
         {gtagScript}
       </Script>
 
@@ -111,7 +105,7 @@ gtag('event', 'subscribe', {
             {isSuccess ? (
               <div className="flex flex-col items-center justify-center text-center">
                 <Image
-                  src="/success.png"
+                  src="/success.webp"
                   alt="Congratulations"
                   width={130}
                   height={130}
@@ -134,7 +128,7 @@ gtag('event', 'subscribe', {
             ) : (
               <div className="flex flex-col items-center gap-5 text-center">
                 <Image
-                  src="/error.png"
+                  src="/error.webp"
                   alt="Error"
                   width={110}
                   height={110}
@@ -165,7 +159,7 @@ gtag('event', 'subscribe', {
 
 export default function JazzCashSuccessPage() {
   return (
-    <Suspense fallback={<div className={`${poppins.className} min-h-screen w-full bg-[#f7f7f8]`} />}>
+    <Suspense fallback={<div className="min-h-screen w-full bg-[#f7f7f8]" />}>
       <JazzCashSuccessContent />
     </Suspense>
   );

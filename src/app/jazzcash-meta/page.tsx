@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
-import CryptoJS from "crypto-js";
-import { Bebas_Neue, Poppins } from "next/font/google";
 import Image from "next/image";
+import { bebasNeue } from "../fonts";
+import { scheduleAnalyticsEvent } from "@/lib/scheduleAnalyticsEvent";
 import { checkSubscriberWw, isAlreadySubscribed } from "@/apis/request";
 import { isValidPakistanMobilePrefix } from "@/utils/msisdn";
 import {
@@ -14,8 +14,6 @@ import {
   getJourneyUuid,
   getLandingPageUrl,
 } from "@/utils/devopsLog";
-import { analytics } from "@/lib/firebase";
-import { logEvent } from "firebase/analytics";
 
 const SERVICE = "WomenWorld";
 const LANDING = "META";
@@ -38,30 +36,20 @@ const BRAND = {
   purple: "#6B2D85",
 };
 
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
-});
-
 const IconCycle = () => (
-  <Image src="/icon1.png" alt="Cycle" width={100} height={100} />
+  <Image src="/icon1.webp" alt="Cycle" width={100} height={100} />
 );
 
 const IconInsights = () => (
-  <Image src="/icon2.png" alt="Insights" width={100} height={100} />
+  <Image src="/icon2.webp" alt="Insights" width={100} height={100} />
 );
 
 const IconCommunity = () => (
-  <Image src="/icon3.png" alt="Community" width={100} height={100} />
+  <Image src="/icon3.webp" alt="Community" width={100} height={100} />
 );
 
 const IconSos = () => (
-  <Image src="/icon4.png" alt="SOS" width={100} height={100} />
+  <Image src="/icon4.webp" alt="SOS" width={100} height={100} />
 );
 
 const FEATURES = [
@@ -78,8 +66,6 @@ export default function JazzCashPage() {
   const [checkedPricing] = useState(true);
   const [apiError, setApiError] = useState("");
   const redirectFormRef = useRef<HTMLFormElement>(null);
-  const [formData, setFormData] = useState<any>({});
-
   const JAZZCASH_ACTION_URL =
     "https://pgw.jazzcash.com.pk/WalletLinkingPortal/wallet/LinkWallet";
 
@@ -89,7 +75,8 @@ export default function JazzCashPage() {
   const rurl = "https://apijc.womenworld.com.pk/jazzWalletCallback_meta";
 
 
-  const generateHMAC = (data: string, key: string) => {
+  const generateHMAC = async (data: string, key: string) => {
+    const { default: CryptoJS } = await import("crypto-js");
     return CryptoJS.HmacSHA256(data, key).toString(CryptoJS.enc.Hex);
   };
 
@@ -170,8 +157,6 @@ export default function JazzCashPage() {
       pp_ReturnURL: rurl,
       pp_SecureHash: hash,
     };
-
-    setFormData(payload);
 
     await sendDevopsLog({
       msisdn,
@@ -391,7 +376,7 @@ export default function JazzCashPage() {
         }}
       />
       <span className="flex items-center justify-end pl-3">
-        <Image src="/jazzcashlogo.png" alt="JazzCash" width={92} height={30} className="h-auto w-[48px] lg:w-[66px]" />
+        <Image src="/jazzcashlogo.webp" alt="JazzCash" width={92} height={30} className="h-auto w-[48px] lg:w-[66px]" />
       </span>
     </div>
   );
@@ -451,15 +436,11 @@ export default function JazzCashPage() {
     </div>
   );
 
-  useEffect(() => {
-    if (!analytics) return;
-
-    logEvent(analytics, "womenworld_meta");
-  }, []);
+  useEffect(() => scheduleAnalyticsEvent("womenworld_meta"), []);
 
   return (
-    <div className={`${poppins.className} relative flex min-h-dvh w-full  bg-white`}>
-      <Script id="meta-pixel" strategy="afterInteractive">
+    <div className="relative flex min-h-dvh w-full bg-white">
+      <Script id="meta-pixel" strategy="lazyOnload">
         {META_PIXEL_SCRIPT}
       </Script>
       <noscript>
