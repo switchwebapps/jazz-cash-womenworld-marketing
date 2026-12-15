@@ -24,19 +24,19 @@ const BRAND = {
 };
 
 const IconCycle = () => (
-  <Image src="/icon1.webp" alt="Cycle" width={100} height={100} />
+  <Image src="/icon1.webp" alt="Cycle" width={119} height={119} sizes="(min-width: 1024px) 36px, 20px" />
 );
 
 const IconInsights = () => (
-  <Image src="/icon2.webp" alt="Insights" width={100} height={100} />
+  <Image src="/icon2.webp" alt="Insights" width={111} height={111} sizes="(min-width: 1024px) 36px, 20px" />
 );
 
 const IconCommunity = () => (
-  <Image src="/icon3.webp" alt="Community" width={100} height={100} />
+  <Image src="/icon3.webp" alt="Community" width={114} height={114} sizes="(min-width: 1024px) 36px, 20px" />
 );
 
 const IconSos = () => (
-  <Image src="/icon4.webp" alt="SOS" width={100} height={100} />
+  <Image src="/icon4.webp" alt="SOS" width={102} height={102} sizes="(min-width: 1024px) 36px, 20px" />
 );
 
 const FEATURES = [
@@ -285,8 +285,9 @@ export default function JazzCashPage() {
     <Image
       src="/womenworldlogo.webp"
       alt="Women World"
-      width={140}
-      height={140}
+      width={234}
+      height={291}
+      sizes="(min-width: 1024px) 100px, 60px"
       className={mobile ? "h-auto w-[60px]" : "h-auto w-[100px] mt-8 mb-4"}
       priority
     />
@@ -355,7 +356,14 @@ export default function JazzCashPage() {
         }}
       />
       <span className="flex items-center justify-end pl-3">
-        <Image src="/jazzcashlogo.webp" alt="JazzCash" width={92} height={30} className="h-auto w-[48px] lg:w-[66px]" />
+        <Image
+          src="/jazzcashlogo.webp"
+          alt="JazzCash"
+          width={74}
+          height={24}
+          sizes="(min-width: 1024px) 66px, 48px"
+          className="h-auto w-[48px] lg:w-[66px]"
+        />
       </span>
     </div>
   );

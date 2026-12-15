@@ -6,10 +6,10 @@ const BRAND = {
   purple: "#6B2D85",
 };
 
-const IconCycle = () => <Image src="/icon1.webp" alt="" width={40} height={40} className="h-full w-full object-contain" />;
-const IconInsights = () => <Image src="/icon2.webp" alt="" width={40} height={40} className="h-full w-full object-contain" />;
-const IconCommunity = () => <Image src="/icon3.webp" alt="" width={40} height={40} className="h-full w-full object-contain" />;
-const IconSos = () => <Image src="/icon4.webp" alt="" width={40} height={40} className="h-full w-full object-contain" />;
+const IconCycle = () => <Image src="/icon1.webp" alt="" width={119} height={119} sizes="(min-width: 1024px) 36px, 20px" className="h-full w-full object-contain" />;
+const IconInsights = () => <Image src="/icon2.webp" alt="" width={111} height={111} sizes="(min-width: 1024px) 36px, 20px" className="h-full w-full object-contain" />;
+const IconCommunity = () => <Image src="/icon3.webp" alt="" width={114} height={114} sizes="(min-width: 1024px) 36px, 20px" className="h-full w-full object-contain" />;
+const IconSos = () => <Image src="/icon4.webp" alt="" width={102} height={102} sizes="(min-width: 1024px) 36px, 20px" className="h-full w-full object-contain" />;
 
 const FEATURES = [
   { icon: IconCycle, label: "Cycle Tracking" },
@@ -22,8 +22,9 @@ const renderLogo = (mobile = false) => (
   <Image
     src="/womenworldlogo.webp"
     alt="Women World"
-    width={140}
-    height={140}
+    width={234}
+    height={291}
+    sizes="(min-width: 1024px) 100px, 60px"
     className={mobile ? "h-auto w-[60px]" : "h-auto w-[100px] mt-8 mb-4"}
     priority
   />
@@ -85,7 +86,7 @@ const renderPhoneInput = (compact = false) => (
     <span className="h-7 w-px bg-[#e7e7e7]" />
     <span className="min-w-0 pl-4 text-[17px] font-light text-[#9a9aa0]">+92 XXXXXXXXX</span>
     <span className="flex items-center justify-end pl-3">
-      <Image src="/jazzcashlogo.webp" alt="JazzCash" width={92} height={30} className="h-auto w-[88px]" />
+      <Image src="/jazzcashlogo.webp" alt="JazzCash" width={74} height={24} sizes="88px" className="h-auto w-[88px]" />
     </span>
   </div>
 );

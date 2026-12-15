@@ -83,8 +83,9 @@ gtag('event', 'subscribe', {
               <Image
                 src="/womenworldlogo.webp"
                 alt="Women World"
-                width={72}
-                height={72}
+                width={234}
+                height={291}
+                sizes="56px"
                 className="h-auto w-14"
               />
               <button
@@ -107,8 +108,9 @@ gtag('event', 'subscribe', {
                 <Image
                   src="/success.webp"
                   alt="Congratulations"
-                  width={130}
-                  height={130}
+                  width={88}
+                  height={88}
+                  sizes="112px"
                   className="mb-4 h-auto w-28"
                 />
                 <h2 className="text-[22px] font-bold text-[#3D3D3D]">Congratulations</h2>
@@ -130,8 +132,9 @@ gtag('event', 'subscribe', {
                 <Image
                   src="/error.webp"
                   alt="Error"
-                  width={110}
-                  height={110}
+                  width={82}
+                  height={68}
+                  sizes="112px"
                   className="h-auto w-28"
                 />
                 <div className="space-y-1.5">
