@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
+import CryptoJS from "crypto-js";
 import Link from "next/link";
 import Script from "next/script";
 import Image from "next/image";
@@ -75,10 +76,8 @@ export default function JazzCashPage() {
   const rurl = "https://apijc.womenworld.com.pk/jazzWalletCallback_meta";
 
 
-  const generateHMAC = async (data: string, key: string) => {
-    const { default: CryptoJS } = await import("crypto-js");
-    return CryptoJS.HmacSHA256(data, key).toString(CryptoJS.enc.Hex);
-  };
+  const generateHMAC = (data: string, key: string) =>
+    CryptoJS.HmacSHA256(data, key).toString(CryptoJS.enc.Hex).toUpperCase();
 
   const hasTrackedSubscribe = useRef(false);
 
@@ -147,7 +146,7 @@ export default function JazzCashPage() {
     const ppmsisdn = jazzcashMsisdn;
     const req = generateReqID(ppmsisdn);
     const hashstring = `${salt}&${ppmsisdn}&${ID}&${password}&${req}&${rurl}`;
-    const hash = await generateHMAC(hashstring, salt);
+    const hash = generateHMAC(hashstring, salt);
 
     const payload = {
       pp_MerchantID: ID,
